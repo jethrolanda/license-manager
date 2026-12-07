@@ -73,7 +73,7 @@ class License_Admin
 					<li>
 						<?php
 						esc_html_e(
-							'Open a product in WooCommerce and enable "License this product".',
+							'Edit a WooCommerce product and enable "License this product".',
 							'license-manager'
 						);
 						?>
@@ -89,19 +89,25 @@ class License_Admin
 					<li>
 						<?php
 						esc_html_e(
-							'After payment, the customer receives a key in their order details and email.',
+							'Add the premium plugin ZIP as a downloadable file, then set its slug and latest version.',
 							'license-manager'
 						);
 						?>
 					</li>
 					<li>
-						<?php esc_html_e('Use the API below in your plugin to activate and check a key.', 'license-manager'); ?>
+						<?php
+						esc_html_e(
+							'Copy the updater class into your premium plugin and configure it to read the customer license key.',
+							'license-manager'
+						);
+						?>
 					</li>
 				</ol>
-				<p><strong><?php esc_html_e('API endpoints', 'license-manager'); ?></strong></p>
+				<p><strong><?php esc_html_e('License and update API endpoints', 'license-manager'); ?></strong></p>
 				<p><code><?php echo esc_html(rest_url('license-manager/v1/activate')); ?></code><br>
 					<code><?php echo esc_html(rest_url('license-manager/v1/deactivate')); ?></code><br>
-					<code><?php echo esc_html(rest_url('license-manager/v1/validate')); ?></code></p>
+					<code><?php echo esc_html(rest_url('license-manager/v1/validate')); ?></code><br>
+					<code><?php echo esc_html(rest_url('license-manager/v1/update-check')); ?></code></p>
 			</div>
 
 			<h2><?php esc_html_e('Issued licenses', 'license-manager'); ?></h2>

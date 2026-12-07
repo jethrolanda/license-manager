@@ -102,6 +102,18 @@ class License_Repository
 		);
 	}
 
+	public function get_by_id($license_id)
+	{
+		global $wpdb;
+
+		return $wpdb->get_row(
+			$wpdb->prepare(
+				"SELECT * FROM {$this->licenses_table} WHERE id = %d",
+				absint($license_id)
+			)
+		);
+	}
+
 	public function activate($license, $site_url)
 	{
 		global $wpdb;
